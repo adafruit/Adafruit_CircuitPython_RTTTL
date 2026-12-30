@@ -102,8 +102,10 @@ def _parse_note(note: str, duration: int = 2, octave: int = 6) -> Tuple[str, flo
     if "#" in note:
         piano_note += "#"
     note_octave = str(octave)
-    if note[-1].isdigit():
-        note_octave = note[-1]
+    # The octave can come before or after the dot: "8c.6" or "8c6."
+    last = note.rstrip(".")[-1]
+    if last.isdigit():
+        note_octave = last
     piano_note = note_octave + piano_note
     return piano_note, note_duration
 
